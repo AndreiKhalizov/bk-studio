@@ -18,9 +18,9 @@
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .directory a:hover, .directory a:focus-visible { transform: translateY(-3px); border-color: #9ebcf0; box-shadow: 0 8px 18px #173a7716; }
-.direction-caption { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 17px; min-height: 73px; }
+.direction-caption { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 17px; min-height: 73px; border-top: 1px solid #000; }
 .direction-caption strong { font-size: clamp(.87rem, 1.14vw, 1rem); line-height: 1.34; letter-spacing: -.012em; overflow-wrap: anywhere; hyphens: manual; }
-.go { flex-shrink: 0; display: grid; place-items: center; background: var(--pale-blue); color: var(--blue-dark); width: 32px; height: 32px; border-radius: 50%; transition: background .16s ease, color .16s ease; }
+.go { flex-shrink: 0; display: grid; place-items: center; color: #000; width: 32px; height: 32px; border-radius: 50%; transition: background .16s ease, color .16s ease; }
 .directory a:hover .go, .directory a:focus-visible .go { color: white; background: var(--blue); }
 .directory + .results { margin-top: 54px; }
 .results:focus { outline: none; }
@@ -141,14 +141,13 @@ a.product-link:hover img { transform: scale(1.035); }
   .directory a { grid-template-rows: 80px 1fr; position: relative; border-radius: 12px; }
   .direction-caption { min-height: 65px; padding: 11px; }
   .direction-caption strong { font-size: .81rem; }
-  .go { position: absolute; right: 7px; top: 7px; width: 23px; height: 23px; background: #ffffffb8; color: var(--navy); }
+  .go { position: absolute; right: 7px; top: 7px; width: 23px; height: 23px; }
   .go svg { width: 14px; }
 }
 @media (max-width: 360px) {
   .directory { grid-template-columns: minmax(0,1fr); }
-  .directory a { grid-template-rows: auto; grid-template-columns: 76px 1fr; }
-  .direction-caption { min-height: 77px; padding: 11px 9px; }
-  .go { position: static; background: var(--pale-blue); }
+  .direction-caption { min-height: 55px; padding: 11px 14px; }
+  .go { position: static; }
   .tools select { flex-basis: 100%; }
   .filter-toggle { flex: 1; }
 }

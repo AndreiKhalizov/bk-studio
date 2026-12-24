@@ -2,17 +2,18 @@
 import sign from '../assets/brand.svg'
 import mono from '../assets/brand-mono.svg'
 
-defineProps({ monochrome: Boolean })
+defineProps({ monochrome: Boolean, staticLogo: Boolean })
 </script>
 
 <template>
-  <a class="brand" href="#top" aria-label="БК-студия — на главную">
+  <component :is="staticLogo ? 'div' : 'a'" class="brand"
+    :href="staticLogo ? null : '#top'" :aria-label="staticLogo ? null : 'БК-студия — на главную'">
     <img :src="monochrome ? mono : sign" alt="" width="56" height="56">
     <span>
       <strong>БК-студия</strong>
       <small>простые решения сложных задач</small>
     </span>
-  </a>
+  </component>
 </template>
 
 <style scoped>

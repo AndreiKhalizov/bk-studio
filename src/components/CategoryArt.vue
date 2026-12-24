@@ -1,15 +1,9 @@
 <script setup>
 defineProps({ section: { type: Object, required: true }, compact: Boolean })
-const colors = {
-  agroklassy: 'green', medicina: 'green', 'selskoe-khozyajstvo': 'green',
-  'neftegazovaya-otrasl': 'green', 'povarskoe-delo': 'green', school: 'green',
-  'voennoe-delo': 'orange', 'gornoe-delo': 'orange', metallurgiya: 'orange', mchs: 'orange',
-  'stroitelnye-materialy': 'orange', 'worldskills-russia': 'orange', dosaaf: 'orange',
-}
 </script>
 
 <template>
-  <span class="art" :class="[colors[section.slug], { compact }]" aria-hidden="true">
+  <span class="art" :class="{ compact }" aria-hidden="true">
     <span class="symbol" :style="{ '--icon': 'url(' + JSON.stringify(section.image) + ')' }"></span>
   </span>
 </template>
@@ -17,10 +11,8 @@ const colors = {
 <style scoped>
 .art {
   display: grid; place-items: center; overflow: hidden;
-  color: #2257b8; background-color: #e2eeff;
+  color: #000; background-color: #fff;
 }
-.green { color: #15745c; background-color: #e2f5eb; }
-.orange { color: #bd512a; background-color: #ffede3; }
 .symbol {
   display: block; width: clamp(52px, 5vw, 66px); aspect-ratio: 1;
   background: currentColor; mask: var(--icon) center / contain no-repeat;

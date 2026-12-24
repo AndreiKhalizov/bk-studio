@@ -273,7 +273,7 @@ p, h1, h2, ul { margin: 0; }
 button, input { font: inherit; }
 h1, h2, h3, h4, .button, .view-all, .eyebrow, .brand strong, .mega-head strong,
 .advantages-list strong, .advantage-number, .registry-card p, .directory strong,
-.filter-head strong, .product strong, .more, .stock, .footer-contacts a[href^="tel"] {
+.filter-head strong, .product strong, .more, .stock, .footer-contacts strong {
   font-family: var(--font-display);
   font-weight: 700;
 }
@@ -453,8 +453,8 @@ h2 { font-size: clamp(1.75rem, 3vw, 2.32rem); font-weight: 700; line-height: 1.1
   place-items: center;
   min-height: 92px;
   overflow: hidden;
-  border-radius: 8px;
-  --cut: 13px;
+  border-left: 1px solid #000;
+  padding-left: 10px;
 }
 
 .project {
@@ -499,14 +499,15 @@ h2 { font-size: clamp(1.75rem, 3vw, 2.32rem); font-weight: 700; line-height: 1.1
   padding-bottom: 73px;
 }
 .about p:not(.eyebrow) { max-width: 588px; color: var(--muted); font-size: 1.1rem; }
+.about .view-all { display: inline-flex; gap: 8px; align-items: center; margin-top: 15px; }
+.about .view-all:hover { text-decoration: underline; }
 .footer { padding: 42px 0 23px; background: #11224e; color: #edf3ff; }
 .footer-main { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 24px; }
 .footer-main p, .footer-contacts span { color: #aab9d4; }
 .footer-main p { margin-top: 13px; font-size: .86rem; }
 .footer-nav, .footer-contacts { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: .9rem; }
 .footer-contacts span { font-size: .82rem; }
-.footer-contacts a[href^="tel"] { font-size: .96rem; font-weight: 700; }
-.footer a:hover { color: #abcaff; }
+.footer-contacts strong { font-size: .96rem; font-weight: 700; }
 .footer-bottom {
   padding-top: 20px;
   margin-top: 30px;
@@ -630,7 +631,7 @@ h2 { font-size: clamp(1.75rem, 3vw, 2.32rem); font-weight: 700; line-height: 1.1
 
 @media (max-width: 650px) {
   .category-card { display: flex; flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; min-height: 152px; }
-  .category-visual { align-self: stretch; min-height: 54px; margin-bottom: 6px; }
+  .category-visual { align-self: stretch; min-height: 54px; margin-bottom: 6px; border-left: 0; border-bottom: 1px solid #000; padding: 0 0 8px; }
   .category-text h4 { font-size: .9rem; }
 }
 
@@ -641,7 +642,7 @@ h2 { font-size: clamp(1.75rem, 3vw, 2.32rem); font-weight: 700; line-height: 1.1
 @media (max-width: 374px) {
   .catalog-grid { grid-template-columns: 1fr; }
   .category-card { display: grid; grid-template-columns: minmax(0, 1fr) 54px; gap: 8px; align-items: center; min-height: 112px; }
-  .category-visual { align-self: center; margin-bottom: 0; }
+  .category-visual { align-self: center; margin-bottom: 0; border: 0; border-left: 1px solid #000; padding: 0 0 0 8px; }
 }
 
 @media (max-width: 350px) {
@@ -658,7 +659,7 @@ h2 { font-size: clamp(1.75rem, 3vw, 2.32rem); font-weight: 700; line-height: 1.1
 }
 
 /* Срезанный угол компонентов из дизайн-системы. */
-.hero, .project, .button, .icon-button, .category-card, .category-visual {
+.hero, .project, .button, .icon-button, .category-card {
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
 }
 .button { position: relative; }

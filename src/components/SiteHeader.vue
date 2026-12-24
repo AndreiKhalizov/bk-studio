@@ -5,7 +5,7 @@ import SiteBrand from './SiteBrand.vue'
 import ShopIcon from './ShopIcon.vue'
 import { cartCount } from '../data/cart.js'
 
-defineProps({ catalogActive: Boolean })
+defineProps({ catalogActive: Boolean, companyActive: Boolean })
 const emit = defineEmits(['open-search', 'open-contact', 'open-cart'])
 const header = ref(null)
 const menuButton = ref(null)
@@ -61,7 +61,7 @@ onUnmounted(() => {
     <div class="shell header-layout">
       <SiteBrand />
       <nav class="nav" id="site-nav" :class="{ 'is-open': menuOpen }" aria-label="Основная навигация">
-        <a href="#top" :aria-current="!catalogActive ? 'page' : null">Главная</a>
+        <a href="#top" :aria-current="!catalogActive && !companyActive ? 'page' : null">Главная</a>
         <button
           ref="catalogButton" type="button" class="nav-button catalog-trigger"
           :class="{ selected: catalogActive || catalogOpen }"
@@ -88,7 +88,7 @@ onUnmounted(() => {
           </div>
         </div>
         <a href="#project">Индивидуальный проект</a>
-        <a href="#company">О компании</a>
+        <a href="#company" :aria-current="companyActive ? 'page' : null">О компании</a>
         <button class="nav-button mobile-nav-contact" type="button" @click="openDialog('open-contact')">Контакты</button>
       </nav>
       <div class="header-actions">
